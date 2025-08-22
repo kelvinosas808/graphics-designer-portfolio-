@@ -1,0 +1,256 @@
+/* Projects Page Styles */
+body {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+}
+
+/* Projects Title */
+.projects-title {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px #00ffe7;
+  letter-spacing: 2px;
+  text-shadow: 
+    0 0 15px #00ffe7, 
+    0 0 30px #00bfff, 
+    0 0 60px #008cff;
+  animation: neon-glow 2s alternate infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes neon-glow {
+  from {
+    text-shadow: 
+      0 0 15px #00ffe7, 
+      0 0 30px #00bfff, 
+      0 0 60px #008cff;
+  }
+  to {
+    text-shadow: 
+      0 0 20px #00ffe7, 
+      0 0 40px #00bfff, 
+      0 0 80px #008cff;
+  }
+}
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation:
+    typing 5s steps(300, end);
+    padding-top: 2rem;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Project Cards */
+.project-card {
+  background: rgba(26, 26, 26, 0.8);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(0, 255, 231, 0.1);
+  backdrop-filter: blur(10px);
+  transform: translateY(0);
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #00ffe7;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 231, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.project-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .project-image {
+    height: 250px;
+  }
+}
+
+.project-image img {
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.1);
+}
+
+.project-info {
+  padding: 1.5rem;
+}
+
+.project-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #00ffe7;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 231, 0.3);
+}
+
+.project-description {
+  color: #a0a0a0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .project-info {
+    padding: 1rem;
+  }
+  
+  .project-title {
+    font-size: 1.1rem;
+  }
+  
+  .project-description {
+    font-size: 0.85rem;
+  }
+}
+
+/* Lightbox Styles */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  transform: scale(0.8);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lightbox.active .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 
+    0 0 50px rgba(0, 255, 231, 0.2),
+    0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #00ffe7;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 255, 231, 0.1);
+}
+
+.close-btn:hover {
+  background: rgba(0, 255, 231, 0.2);
+  transform: scale(1.1);
+  text-shadow: 0 0 15px #00ffe7;
+}
+
+/* Navigation Styles */
+nav {
+  backdrop-filter: blur(20px);
+}
+
+nav a {
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 640px) {
+  .grid {
+    gap: 1rem;
+  }
+  
+  .max-w-6xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Animation for cards on load */
+.project-card {
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.project-card:nth-child(1) { animation-delay: 0.1s; }
+.project-card:nth-child(2) { animation-delay: 0.2s; }
+.project-card:nth-child(3) { animation-delay: 0.3s; }
+.project-card:nth-child(4) { animation-delay: 0.4s; }
+.project-card:nth-child(5) { animation-delay: 0.5s; }
+.project-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.neon-box {
+  border: 2px solid #0ff;
+  box-shadow:
+  
+    0 0 40px #0ff;
+}
+
+.neon-text {
+  color: #0ff;
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #0ff;
+}

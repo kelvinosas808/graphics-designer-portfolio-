@@ -1,0 +1,464 @@
+/* General Body */
+body {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide all content until video ends */
+.hidden-until-video {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.hidden-until-video.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skip button - Mobile responsive */
+.skip-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #00fff7;
+  border: 1px solid #00fff7;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .skip-btn {
+    bottom: 15px;
+    right: 15px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}
+
+.skip-btn:hover {
+  background: #00fff7;
+  color: #000;
+}
+
+/* Fixed background video - Mobile optimized */
+#backgroundVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+}
+
+@media (max-width: 768px) {
+  #backgroundVideo {
+    object-position: center;
+  }
+}
+
+/* Fixed dark overlay */
+.fixed-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+/* Navigation - Mobile responsive */
+nav {
+  padding: 0.5rem 1rem;
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0.5rem;
+  }
+  
+  nav .max-w-6xl {
+    padding: 0 1rem;
+  }
+}
+
+/* Logo - Mobile responsive */
+.logo img {
+  width: 120px;
+  height: auto;
+  position: relative;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .logo img {
+    width: 80px;
+    top: 5px;
+    left: 5px;
+  }
+}
+
+/* Welcome Text - Mobile responsive */
+.welcome-text {
+  font-size: 2rem;
+  font-weight: bold;
+  color: transparent;
+  -webkit-text-stroke: 1px #00ffe7;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px #00ffe7, 0 0 30px #00bfff, 0 0 60px #008cff;
+  animation: neon-glow 1.5s alternate infinite;
+  transition: color 5s ease;
+  text-align: center;
+  padding-top: 1rem;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .welcome-text {
+    font-size: 1.2rem;
+    padding-top: 0.5rem;
+    -webkit-text-stroke: 0.5px #00ffe7;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (min-width: 769px) {
+  .welcome-text {
+    font-size: 2.5rem;
+    padding-left: 17rem;
+    text-align: left;
+    margin-left: -5rem;
+  }
+}
+
+.nav h1 {
+  align-content: center;
+  transition: color 5s ease;
+}
+
+@keyframes neon-glow {
+  0% {
+    color: transparent;
+    text-shadow: 0 0 15px #00ffe7, 0 0 30px #00bfff, 0 0 60px #008cff;
+  }
+  100% {
+    color: #00ffe7;
+    text-shadow: 0 0 30px #00ffe7, 0 0 60px #00bfff, 0 0 90px #008cff;
+  }
+}
+
+/* Typewriter - Mobile responsive */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 10s steps(500, end);
+  padding-top: 1rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .typewriter {
+    font-size: 0.8rem;
+    padding-top: 0.5rem;
+    white-space: normal;
+    animation: none;
+    text-align: center;
+  }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Buttons - Mobile responsive */
+.neon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #00fff7;
+  border-radius: 9999px;
+  color: #00fff7;
+  font-weight: 500;
+  background: transparent;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .neon-button {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    gap: 0.3rem;
+  }
+}
+
+.neon-button:hover {
+  background: rgba(0, 255, 247, 0.1); 
+  box-shadow: 0 0 6px #00fff7, 0 0 12px rgba(0, 255, 247, 0.5);
+  color: #00fff7; 
+}
+
+.neon-box {
+  border: 2px solid #0ff;
+  box-shadow: 0 0 40px #0ff;
+}
+
+@media (max-width: 768px) {
+  .neon-box {
+    border: 1px solid #0ff;
+    box-shadow: 0 0 20px #0ff;
+  }
+}
+
+.neon-text {
+  color: #0ff;
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #0ff;
+}
+
+/* Section styles - Mobile responsive */
+.section {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 2rem 0;
+    min-height: auto;
+  }
+}
+
+.content-container {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 255, 247, 0.2);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Hero Section - Mobile responsive */
+#hero {
+  padding-top: 6rem;
+}
+
+@media (max-width: 768px) {
+  #hero {
+    padding-top: 4rem;
+  }
+  
+  #hero .max-w-4xl {
+    padding: 0 1rem;
+  }
+  
+  #hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  
+  #hero .bg-black\/50 {
+    padding: 1.5rem;
+  }
+}
+
+/* Services Grid - Mobile responsive */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  justify-items: center;
+}
+
+@media (min-width: 768px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.service-card {
+  width: 100%;
+  max-width: 160px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 255, 247, 0.2);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .service-card {
+    max-width: 140px;
+    padding: 0.8rem;
+  }
+  
+  .service-card i {
+    font-size: 1.5rem !important;
+  }
+  
+  .service-card h3 {
+    font-size: 0.75rem !important;
+  }
+}
+
+.service-card:hover {
+  border-color: rgba(0, 255, 247, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Contact Section - Mobile responsive */
+#contact .grid {
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  #contact .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  #contact .space-y-4 > * {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* Footer - Mobile responsive */
+footer {
+  padding: 2rem 0;
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 1.5rem 0;
+  }
+  
+  footer .neon-box {
+    padding: 0.75rem 1rem;
+  }
+  
+  footer p {
+    font-size: 0.75rem;
+  }
+}
+
+/* Button containers - Mobile responsive */
+.flex.flex-col.sm\\:flex-row {
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .flex.flex-col.sm\\:flex-row {
+    flex-direction: column;
+  }
+  
+  .flex.flex-col.sm\\:flex-row .neon-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Text sizing - Mobile responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  h3 {
+    font-size: 1.25rem !important;
+  }
+  
+  p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* Utility classes for mobile */
+@media (max-width: 768px) {
+  .max-w-4xl,
+  .max-w-6xl {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .px-6 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .py-12 {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  .mb-8,
+  .mb-10,
+  .mb-12 {
+    margin-bottom: 1.5rem;
+  }
+}
+
+
+/* Responsive navigation improvements */
+@media (max-width: 768px) {
+  nav .flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  
+  /* Logo stays on the left */
+  .logo {
+    flex-shrink: 0;
+  }
+  
+  /* Welcome text in the center */
+  nav .flex-1 {
+    text-align: center;
+    flex: 1;
+    margin: 0 1rem;
+  }
+  
+  /* Project link stays on the right */
+  nav a[href="project.html"] {
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+}
